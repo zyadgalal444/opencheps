@@ -1,3 +1,4 @@
+
 package com.opencheps.overlay;
 
 import android.app.Service;
@@ -18,7 +19,6 @@ public class OverlayService extends Service {
 
     private static final String TAG = "OC/Overlay";
     private static OverlayService instance;
-
     private WindowManager wm;
     private ArrowOverlayView arrows;
     private FloatingPanel panel;
@@ -30,11 +30,9 @@ public class OverlayService extends Service {
         instance = this;
         wm = (WindowManager) getSystemService(WINDOW_SERVICE);
         arrows = new ArrowOverlayView(this);
-
         int type = Build.VERSION.SDK_INT >= 26
                 ? WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY
                 : WindowManager.LayoutParams.TYPE_PHONE;
-
         WindowManager.LayoutParams lp = new WindowManager.LayoutParams(
                 WindowManager.LayoutParams.MATCH_PARENT,
                 WindowManager.LayoutParams.MATCH_PARENT,
@@ -45,7 +43,7 @@ public class OverlayService extends Service {
                         | WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS,
                 PixelFormat.TRANSLUCENT);
         lp.gravity = Gravity.TOP | Gravity.START;
-
+        lp.alpha = 0.8f;
         try { wm.addView(arrows, lp); }
         catch (Exception e) { Log.e(TAG, "addView arrows failed", e); }
 
@@ -59,7 +57,6 @@ public class OverlayService extends Service {
         instance = null;
         super.onDestroy();
     }
-
     public static FloatingPanel panel() {
         return instance == null ? null : instance.panel;
     }
@@ -73,7 +70,6 @@ public class OverlayService extends Service {
     public static void setBoardBounds(Rect bounds) {
         if (instance != null) instance.arrows.setBoardBounds(bounds);
     }
-
     public static void setBoardFrameColor(int color) {
         if (instance != null) instance.arrows.setBoardFrameColor(color);
     }
